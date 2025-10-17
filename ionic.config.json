@@ -1,0 +1,7 @@
+{
+  "name": "Doctoreto",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
