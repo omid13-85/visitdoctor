@@ -1,7 +1,6 @@
-
 export const doctorsData = [
   {
-    id: 1, 
+    id: 1,
     name: "مهدی قانعی",
     specialty: "اورولوژی",
     rating: 4.8,

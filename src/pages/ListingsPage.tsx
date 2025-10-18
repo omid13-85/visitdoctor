@@ -1,9 +1,8 @@
 import React from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
-import DoctorCard from '../components/DoctorCard'; // مطمئن شوید مسیر درست باشد
+import DoctorCard from '../components/DoctorCard'; 
 
-// ۱. وارد کردن داده‌ها از فایل data_dr.js
-import { doctorsData } from '../'; // مسیر را بر اساس ساختار پروژه خود تنظیم کنید
+import { doctorsData } from '../data_dr'; 
 
 
 const ListingsPage: React.FC = () => {
@@ -16,14 +15,13 @@ const ListingsPage: React.FC = () => {
       </IonHeader>
       
       <IonContent fullscreen>
-        
-        {/* ۲. تکرار کارت‌ها با متد map() */}
+      
         {doctorsData.map((doctor) => (
           <DoctorCard 
-            // **نکته حیاتی:** استفاده از key منحصر به فرد
+          
             key={doctor.id} 
             
-            // پراپ‌ها (Props) را به DoctorCard ارسال کنید
+            
             name={doctor.name}
             specialty={doctor.specialty}
             rating={doctor.rating}
