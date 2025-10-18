@@ -1,53 +1,46 @@
-
 .doc_page {
   background-color: #f0f0f0;
-  font-family: "MyCustomFontName"; 
+  font-family: "MyCustomFontName";
   margin: 0;
   padding: 20px;
   display: flex;
   justify-content: center;
-  align-items: center; 
-  min-height: 100vh; 
-  direction: rtl; 
-  text-align: right; 
+  align-items: center;
+  min-height: 100vh;
+  direction: rtl;
+  text-align: right;
 }
 
 .card-container {
   font-family: "MyCustomFontName";
-  width: 733px; /* عرض ثابت درخواستی در دسکتاپ */
-  height: 433px; /* ارتفاع ثابت درخواستی در دسکتاپ */
-  max-width: 100%; /* مطمئن می‌شویم در موبایل از عرض بیرون نزند */
-  /* اگر ارتفاع صفحه از 433px کمتر بود، اجازه اسکرول بده */
-  max-height: 100vh;
-  box-sizing: border-box; /* padding را داخل ابعاد قرار می‌دهد */
+  width: 733px;
+  height: 433px;
+  max-width: 100%;
 
-  display: flex; /* برای وسط چین کردن doctor-card در داخل card-container */
+  max-height: 100vh;
+  box-sizing: border-box;
+
+  display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* استایل دهی به کارت اصلی - محتوا */
 .doctor-card {
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   padding: 20px;
-  width: 100%; /* کارت فضای 100% کانتینر را می‌گیرد */
-  height: 100%; /* کارت فضای 100% کانتینر را می‌گیرد */
-  box-sizing: border-box; /* padding را داخل ابعاد قرار می‌دهد */
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
 
-  /* استفاده از Flexbox برای توزیع محتوا در طول ارتفاع ثابت */
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* محتوا را در طول ارتفاع کارت پخش می‌کند */
+  justify-content: space-between;
 
-  /* اگر محتوا بیش از حد زیاد شد و از ارتفاع ثابت بیرون زد، اسکرول عمودی فعال می‌شود */
   overflow-y: hidden;
 }
 
-/* -----------------------------------
- * ۱. بخش هدر (نام و پروفایل)
- * ----------------------------------- */
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -58,12 +51,12 @@
 .doctor-info-main {
   display: flex;
   align-items: flex-start;
-  gap: 15px; /* فاصله بین آواتار و متن */
+  gap: 15px;
 }
 
 .doctor-avatar {
-  width: 60px; /* تنظیم دقیق‌تر مطابق تصویر */
-  height: 60px; /* تنظیم دقیق‌تر مطابق تصویر */
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -91,7 +84,7 @@
   text-decoration: none;
   font-size: 14px;
   align-self: flex-start;
-  white-space: nowrap; /* جلوگیری از شکستن خط */
+  white-space: nowrap;
   display: flex;
   align-items: center;
 }
@@ -101,16 +94,13 @@
   font-weight: bold;
 }
 
-/* -----------------------------------
- * ۲. بخش آمار و رتبه‌بندی
- * ----------------------------------- */
 .stats-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
   text-align: center;
   margin-top: 15px;
-  margin-bottom: 20px; /* کمی فضای بیشتر قبل از خط افقی */
+  margin-bottom: 20px;
   padding-top: 15px;
   padding-bottom: 15px;
   border-top: 1px solid #eee;
@@ -122,15 +112,14 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  flex-basis: 33%; /* تقسیم مساوی فضای سه آیتم */
-  line-height: 1.2; /* برای ترازبندی بهتر خطوط */
+  flex-basis: 33%;
+  line-height: 1.2;
 }
 
 .stat-value {
   font-size: 16px;
   font-weight: bold;
   color: #333;
-  /* line-height: 1.2; */ /* این به stat-item منتقل شد */
 }
 
 .stat-description {
@@ -141,11 +130,11 @@
 
 .rating .stat-value,
 .stars {
-  color: #ffc107; /* رنگ زرد ستاره و امتیاز */
+  color: #ffc107;
 }
 
 .suggestion .stat-value {
-  color: #28a745; /* رنگ سبز پیشنهاد کاربران */
+  color: #28a745;
 }
 
 .stat-icon {
@@ -156,14 +145,11 @@
   color: #007bff;
 }
 
-/* -----------------------------------
- * ۳. بخش تایید پزشکان
- * ----------------------------------- */
 .confirmation-section {
   display: flex;
   align-items: center;
-  justify-content: flex-start; /* راست چین کردن محتوا */
-  background-color: #fff8e1; /* رنگ زمینه روشن زرد */
+  justify-content: flex-start;
+  background-color: #fff8e1;
   border-radius: 8px;
   padding: 10px 15px;
   margin-bottom: 20px;
@@ -180,12 +166,9 @@
   margin-left: 10px;
 }
 
-/* -----------------------------------
- * ۴. بخش تگ‌ها، تخصص و آدرس
- * ----------------------------------- */
 .features-tags {
   display: flex;
-  flex-wrap: wrap; /* اجازه شکستن خط در صورت کمبود فضا */
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 15px;
 }
@@ -216,7 +199,7 @@
 
 .address-appointment-info {
   display: flex;
-  flex-direction: column; /* چینش ستونی */
+  flex-direction: column;
   margin-bottom: 20px;
 }
 
@@ -226,12 +209,12 @@
   color: #007bff;
   text-decoration: none;
   margin-bottom: 15px;
-  align-self: flex-end; /* راست چین */
+  align-self: flex-end;
 }
 
 .address-line {
   display: flex;
-  align-items: flex-start; /* ترازبندی بهتر متن چند خطی */
+  align-items: flex-start;
   gap: 8px;
   font-size: 14px;
   color: #555;
@@ -240,16 +223,13 @@
 .icon-map {
   color: #888;
   font-size: 18px;
-  flex-shrink: 0; /* جلوگیری از کوچک شدن آیکون */
+  flex-shrink: 0;
 }
 
 .address-line p {
   margin: 0;
 }
 
-/* -----------------------------------
- * ۵. بخش دکمه‌ها و نوبت آزاد
- * ----------------------------------- */
 .card-footer {
   display: flex;
   justify-content: space-between;
@@ -261,7 +241,7 @@
 .footer-buttons {
   display: flex;
   gap: 10px;
-  flex-grow: 1; /* اجازه رشد برای اشغال فضای بیشتر */
+  flex-grow: 1;
 }
 
 .button-book {
@@ -273,7 +253,7 @@
   cursor: pointer;
   font-size: 15px;
   font-weight: bold;
-  flex-grow: 1; /* اشغال فضای باقی‌مانده توسط دکمه اصلی */
+  flex-grow: 1;
 }
 
 .button-more {
@@ -290,7 +270,7 @@
 .first-available {
   font-size: 13px;
   color: #666;
-  margin-right: 15px; /* فاصله از دکمه‌ها */
+  margin-right: 15px;
   white-space: nowrap;
 }
 
@@ -299,100 +279,91 @@
   color: #333;
 }
 
-/* -----------------------------------
- * ۶. واکنش‌گرایی (Responsive) - برای صفحات کوچک‌تر از 733px
- * ----------------------------------- */
 @media (max-width: 733px) {
-  /* در موبایل، ابعاد ثابت را حذف کرده و کارت را تمام عرض می‌کنیم */
   .card-container {
-    width: 100%; /* کانتینر تمام عرض را می‌گیرد */
-    height: auto; /* ارتفاع خودکار می‌شود */
-    padding: 0 15px; /* کمی padding از کناره‌ها برای ظاهر بهتر */
-    max-width: none; /* محدودیت max-width قبلی را برمی‌داریم */
+    width: 100%;
+    height: auto;
+    padding: 0 15px;
+    max-width: none;
   }
 
   .doctor-card {
-    width: 100%; /* کارت فضای 100% کانتینر را می‌گیرد */
-    height: auto; /* ارتفاع خودکار می‌شود */
-    overflow-y: visible; /* اسکرول را برمی‌داریم */
-    padding: 15px; /* padding داخلی را تنظیم می‌کنیم */
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+    padding: 15px;
   }
 
-  /* تنظیمات ریسپانسیو برای چیدمان آمار */
   .stats-section {
-    flex-wrap: wrap; /* اجازه شکستن خط */
-    justify-content: flex-start; /* شروع از سمت راست */
-    gap: 15px 0; /* فاصله عمودی و افقی */
-    border-bottom: 1px solid #eee; /* مطمئن می‌شویم خط افقی وجود دارد */
-    margin-bottom: 15px; /* فاصله بیشتر */
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 15px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
   }
   .stat-item {
-    flex-basis: 48%; /* هر آیتم حدود نیمی از عرض را بگیرد */
-    align-items: flex-end; /* راست چین کردن آیتم‌های آمار */
-    text-align: right; /* متن راست چین */
+    flex-basis: 48%;
+    align-items: flex-end;
+    text-align: right;
   }
   .stat-item:nth-child(even) {
-    /* آیتم‌های زوج را کمی به چپ هل می‌دهد */
     margin-left: auto;
   }
 
-  /* تنظیمات ریسپانسیو برای فوتر (دکمه‌ها و نوبت آزاد) */
   .card-footer {
-    flex-direction: column-reverse; /* نوبت آزاد بالا، دکمه‌ها پایین */
-    align-items: flex-end; /* راست چین کردن آیتم‌ها */
+    flex-direction: column-reverse;
+    align-items: flex-end;
     gap: 15px;
   }
 
   .footer-buttons {
-    width: 100%; /* دکمه‌ها تمام عرض را بگیرند */
-    flex-direction: column; /* دکمه‌ها زیر هم */
+    width: 100%;
+    flex-direction: column;
   }
 
   .button-more {
-    flex-grow: 1; /* هر دو دکمه تمام عرض را بگیرند */
+    flex-grow: 1;
   }
   .button-book {
     flex-grow: 1;
   }
 
   .first-available {
-    margin-right: 0; /* حذف margin-right اضافی */
-    width: 100%; /* تمام عرض را بگیرد */
-    text-align: right; /* راست چین */
+    margin-right: 0;
+    width: 100%;
+    text-align: right;
   }
 
-  /* تنظیمات ریسپانسیو برای هدر */
   .card-header {
-    flex-direction: row-reverse; /* آواتار را به سمت راست منتقل می‌کنیم */
+    flex-direction: row-reverse;
     align-items: center;
     gap: 10px;
   }
   .profile-link {
-    order: -1; /* لینک "مشاهده پروفایل" را به بالای هدر منتقل می‌کنیم */
-    margin-bottom: 0; /* حذف margin-bottom اضافی */
+    order: -1;
+    margin-bottom: 0;
   }
   .doctor-info-main {
-    flex-grow: 1; /* فضای باقی‌مانده را اشغال کند */
-    justify-content: flex-end; /* راست چین */
+    flex-grow: 1;
+    justify-content: flex-end;
   }
   .doctor-details {
-    text-align: right; /* متن جزئیات راست چین */
+    text-align: right;
   }
 }
 
 @font-face {
-  font-family: "MyCustomFontName"; /* نام دلخواهی که در CSS استفاده می‌کنید */
-  src: url("../assets/font/YekanBakhFaNum-Regular.woff2") format("woff2"); /* مسیردهی از فایل CSS */
-  font-weight: 400; /* وزن معمولی */
+  font-family: "MyCustomFontName";
+  src: url("../assets/font/YekanBakhFaNum-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
-  font-display: swap; /* برای بارگذاری بهتر در مرورگرها */
+  font-display: swap;
 }
 
-/* تعریف فونت Bold */
 @font-face {
   font-family: "MyCustomFontName";
   src: url("../assets/font/YekanBakhFaNum-Bold.woff2") format("woff2");
-  font-weight: 700; /* وزن بولد */
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
