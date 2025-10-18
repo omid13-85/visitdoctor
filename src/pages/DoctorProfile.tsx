@@ -1,5 +1,4 @@
-import React from "react";
-
+import React, { useState,useRef} from "react";
 import DoctorCard from "../components/DoctorCard";
 import {
   IonPage,
@@ -7,12 +6,33 @@ import {
   IonHeader,
   IonToolbar,
   IonTitle,
+  IonButtons,
+  IonButton,
+  IonModal,
+  IonInput,
+  IonItem,
 } from "@ionic/react";
 
 import { doctorsData } from "../data";
 import "./filter.css";
+import { OverlayEventDetail } from "@ionic/core";
 
+const modal = useRef<HTMLIonModalElement>(null);
+const input = useRef<HTMLIonInputElement>(null);
+
+const [message, setMessage] = useState("erorre 404");
+
+const confirm = () => {
+  modal.current?.dismiss(input.current?.value, "confirm");
+};
+
+function onWillDismis(event: CustomEvent<OverlayEventDetail>) {
+  if (event.detail.role === "confirm") {
+    setMessage(`Hello, ${event.detail.data}!`);
+  }
+}
 const DoctorProfile: React.FC = () => {
+  
   return (
     <IonPage>
       <IonHeader>
@@ -20,6 +40,43 @@ const DoctorProfile: React.FC = () => {
           <IonTitle style={{ textAlign: "right" }}>لیست پزشکان</IonTitle>
         </IonToolbar>
       </IonHeader>
+
+      <IonContent className="ion-padding">
+        <IonButton id="open-modal" expand="block">
+          Open
+        </IonButton>
+        <p>{message}</p>
+        <IonModal
+          ref={modal}
+          trigger="open-modal"
+          onWillDismiss={(event) => onWillDismis(event)}
+        >
+          <IonHeader>
+            <IonToolbar>
+              <IonButtons slot="start">
+                <IonButton>Cancel</IonButton>
+              </IonButtons>
+              <IonTitle>Welcome</IonTitle>
+              <IonButtons slot="end">
+                <IonButton strong={true} onClick={() => confirm()}>
+                  Confirm
+                </IonButton>
+              </IonButtons>
+            </IonToolbar>
+          </IonHeader>
+          <IonContent className="ion-padding">
+            <IonItem>
+              <IonInput
+                label="Enter your name"
+                labelPlacement="stacked"
+                ref={input}
+                type="text"
+                placeholder="Your name"
+              />
+            </IonItem>
+          </IonContent>
+        </IonModal>
+      </IonContent>
 
       <IonContent className="ion-padding content-light">
         <div className="doc_page">
