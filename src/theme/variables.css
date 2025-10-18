@@ -1,2 +1,26 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+
+/* تعریف فونت Regular */
+@font-face {
+  font-family: "MyCustomFontName"; /* نام دلخواهی که در CSS استفاده می‌کنید */
+  src: url("../assets/font/YekanBakhFaNum-Regular.woff2") format("woff2"); /* مسیردهی از فایل CSS */
+  font-weight: 400; /* وزن معمولی */
+  font-style: normal;
+  font-display: swap; /* برای بارگذاری بهتر در مرورگرها */
+}
+
+/* تعریف فونت Bold */
+@font-face {
+  font-family: "MyCustomFontName";
+  src: url("../assets/font/YekanBakhFaNum-Bold.woff2") format("woff2");
+  font-weight: 700; /* وزن بولد */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ion-font-family: "Yekan";
+
+  font-family: var(--ion-font-family);
+}
