@@ -19,5 +19,14 @@ export const doctorsData = [
     successAppointments: 15000,
     address: "تهران، خیابان شریعتی...",
   },
-
+  {
+    id: 3,
+    name: "مریم رضایی",
+    specialty: "قلب و عروق",
+    rating: 4.5,
+    reviews: 2100,
+    recommendationPercentage: 90,
+    successAppointments: 15000,
+    address: "تهران، خیابان شریعتی...",
+  },
 ];

@@ -2,28 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Ionic App</title>
-    
+    <title>visitdoctor</title>
+
     <base href="/" />
-    
-    <meta name="color-scheme" content="light dark" />
+
+    <meta name="color-scheme" content="light" />
     <meta
       name="viewport"
       content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no" />
-    
+
     <link rel="manifest" href="/manifest.json" />
-    
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    
+    <meta name="google" content="notranslate" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./src/assets/icon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./src/assets/icon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./src/assets/icon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./src/assets/icon/site.webmanifest" />
+
     <!-- add to homescreen for ios -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ionic App" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="light" />
+    <link rel="stylesheet" href="./src/pages/filter.css" />
+    <link rel="stylesheet" href="./src/components/DoctorCard.css" />
   </head>
-  <body>
+  <body style="background-color: #eff1f3">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

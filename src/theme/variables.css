@@ -24,3 +24,12 @@ http://ionicframework.com/docs/theming/ */
 
   font-family: var(--ion-font-family);
 }
+/* src/theme/variables.css */
+
+:root {
+  --ion-background-color: #eff1f3; 
+}
+
+.ion-page-theme-dark {
+  --ion-background-color: #eff1f3; 
+}

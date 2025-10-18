@@ -1,86 +1,101 @@
-import { IonPage, IonContent, IonList, IonItem, IonLabel } from "@ionic/react";
-import "./DoctorProfile.css";
+import React from "react";
+
+import DoctorCard from "../components/DoctorCard";
+import {
+  IonPage,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+} from "@ionic/react";
+
+import { doctorsData } from "../data";
+import "./filter.css";
 
 const DoctorProfile: React.FC = () => {
   return (
     <IonPage>
-      <IonContent className="ion-padding" content="light">
-        <div className="card-container">
-          <div className="doctor-card">
-            <header className="card-header">
-              <div className="doctor-info-main">
-                <img
-                  src="../../public/img/KL9HPwH6uY88zhqkV0GAiJa4GWN9Bogm8ovMV7kr.webp"
-                  alt="آواتار دکتر مهدی قانعی"
-                  className="doctor-avatar"
-                />
-                <div className="doctor-details">
-                  <h1 className="doctor-name">دکتر مهدی قانعی</h1>
-                  <p className="doctor-specialty">تخصص اورولوژی</p>
+      <IonHeader>
+        <IonToolbar>
+          <IonTitle style={{ textAlign: "right" }}>لیست پزشکان</IonTitle>
+        </IonToolbar>
+      </IonHeader>
+
+      <IonContent className="ion-padding content-light">
+        <div className="doc_page">
+          <div className="filter">
+            <header className="filter_header">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                className="sc-86f2c415-0 ioWWa-d"
+              >
+                <path d="M9.117 18.875c-.4 0-.792-.1-1.159-.3a2.25 2.25 0 0 1-1.175-1.984v-4.416c0-.417-.275-1.042-.533-1.359l-3.117-3.3c-.525-.525-.925-1.425-.925-2.1V3.5c0-1.334 1.009-2.375 2.292-2.375h11a2.29 2.29 0 0 1 2.292 2.291V5.25c0 .875-.525 1.866-1.017 2.358L13.167 10.8c-.35.291-.625.933-.625 1.45v3.583c0 .742-.467 1.6-1.05 1.95l-1.15.742c-.375.233-.8.35-1.225.35M4.5 2.375c-.583 0-1.042.491-1.042 1.125v1.916c0 .309.25.909.567 1.225L7.2 9.983c.425.525.842 1.4.842 2.183v4.417c0 .542.375.808.533.892.35.191.775.191 1.1-.009l1.158-.741c.234-.142.467-.592.467-.892V12.25c0-.892.433-1.875 1.058-2.4l3.567-3.159c.283-.283.625-.958.625-1.45V3.416c0-.575-.467-1.041-1.042-1.041z"></path>
+              </svg>
+              <h2>فیلترها</h2>
+            </header>
+            <div className="filter_center">
+              {/* shahre */}
+              <div className="shahre">
+                <label htmlFor="">شهر</label>
+                <div className="dropdown-wrapper">
+                  <select>
+                    <option disabled selected>
+                      شهر
+                    </option>
+                  </select>
+                  <span className="dropdown-arrow"></span>
                 </div>
               </div>
-              <a href="#" className="profile-link">
-                مشاهده پروفایل <span className="arrow-icon">&lt;</span>
-              </a>
-            </header>
-
-            <section className="stats-section">
-              <div className="stat-item rating">
-                <span className="stat-value">۴.۸</span>
-                <span className="stat-description">(۴۷۱۷ نظر)</span>
-                <div className="stars">★★★★</div>
+              {/* mahale */}
+              <div className="mahale">
+                <label htmlFor="">محله</label>
+                <div className="dropdown-wrapper">
+                  <select>
+                    <option disabled selected>
+                      محله
+                    </option>
+                  </select>
+                  <span className="dropdown-arrow"></span>
+                </div>
               </div>
-              <div className="stat-item suggestion">
-                <span className="stat-value">۹۶٪</span>
-                <span className="stat-description">پیشنهاد کاربران</span>
-                <span className="stat-icon">👍</span>
-              </div>
-              <div className="stat-item appointment-count">
-                <span className="stat-value">۳۱۷۵۱</span>
-                <span className="stat-description">نوبت موفق در دکترتو</span>
-                <span className="stat-icon checkmark">✅</span>
-              </div>
-            </section>
-
-            <div className="confirmation-section">
-              <span className="confirmation-text">
-                ۱۱ پزشک ایشان را تأیید کرده‌اند.
-              </span>
-              <span className="confirmation-icon">✨</span>
             </div>
-
-            <div className="features-tags">
-              <span className="tag tag-blue">پوشش دهی بیمه</span>
-              <span className="tag tag-green">کمترین معطلی</span>
+            <br />
+            {/* gender */}
+            <div className="gender">
+              <label className="gender_dr"> جنسیت پزشک</label>
+              <div className="radio-group">
+                <br />
+                <br />
+                <label>
+                  <input type="radio" name="doctor-gender" value="all" />
+                  خانم و آقا
+                </label>
+                <label>
+                  <input type="radio" name="doctor-gender" value="female" />
+                  خانم
+                </label>
+                <label>
+                  <input type="radio" name="doctor-gender" value="male" />
+                  آقا
+                </label>
+              </div>
             </div>
-            <p className="specialization-detail">
-              متخصص و جراح کلیه، مجاری ادراری و پروستات
-            </p>
-
-            <div className="address-appointment-info">
-              <div className="address-line">
-                <span className="icon-map">📍</span>
-                <p>
-                  مشهد، آزادشهر، بین چهارراه میلاد و استقلال ۴، پلاک ۴۴، طبقه
-                  اول
-                </p>
-              </div>
-              <a href="#" className="appointment-link-text">
-                نوبت‌دهی مطب
-              </a>
-            </div>
-
-            <footer className="card-footer">
-              <div className="footer-buttons">
-                <button className="button-more">+۱۰ مطب دیگر</button>
-                <button className="button-book">نوبت مطب بگیرید</button>
-              </div>
-              <div className="first-available">
-                اولین نوبت آزاد مطب:{" "}
-                <span className="available-date">فردا</span>
-              </div>
-            </footer>
           </div>
+
+          {doctorsData.map((doctor) => (
+            <DoctorCard
+              key={doctor.id}
+              id={doctor.id}
+              name={doctor.name}
+              specialty={doctor.specialty}
+              rating={doctor.rating}
+              reviews={doctor.reviews}
+              recommendationPercentage={doctor.recommendationPercentage}
+              successAppointments={doctor.successAppointments}
+              address={doctor.address}
+            />
+          ))}
         </div>
       </IonContent>
     </IonPage>

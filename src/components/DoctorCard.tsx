@@ -1,22 +1,28 @@
-import React from 'react';
-import { 
-  IonCard, 
-  IonCardHeader, 
-  IonCardTitle, 
-  IonCardSubtitle, 
-  IonCardContent, 
-  IonText,
+// src/components/DoctorCard.tsx
+
+import React from "react";
+import {
+  IonCard,
+  IonContent,
   IonGrid,
   IonRow,
   IonCol,
   IonIcon,
+  IonText,
   IonButton,
-  IonItem
-} from '@ionic/react';
-import { star, thumbsUp, checkmarkCircle, locationOutline } from 'ionicons/icons';
-
+  IonItem,
+  IonPage,
+} from "@ionic/react";
+import {
+  star,
+  thumbsUp,
+  checkmarkCircle,
+  locationOutline,
+} from "ionicons/icons";
+import { doctorsData } from "../data";
 
 interface DoctorProps {
+  id: number;
   name: string;
   specialty: string;
   rating: number;
@@ -25,58 +31,84 @@ interface DoctorProps {
   successAppointments: number;
   address: string;
 }
-
+import "./DoctorCard.css";
 const DoctorCard: React.FC<DoctorProps> = (props) => {
   return (
-    <IonCard className="ion-margin" style={{ textAlign: 'right' }}>
-      <IonItem lines="none">
-        <div slot="end" style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: '#eee' }}>
-         
-        </div>
-        <IonCardHeader style={{ padding: 0 }}>
-          <IonCardTitle>دکتر {props.name}</IonCardTitle>
-          <IonCardSubtitle>{props.specialty}</IonCardSubtitle>
-        </IonCardHeader>
-      </IonItem>
+    <div className="card-container" key={props.id}>
+      <div className="doctor-card">
+        <header className="card-header">
+          <div className="doctor-info-main">
+            <img
+              src="../../public/img/KL9HPwH6uY88zhqkV0GAiJa4GWN9Bogm8ovMV7kr.webp"
+              alt="آواتار دکتر مهدی قانعی"
+              className="doctor-avatar"
+            />
+            <div className="doctor-details">
+              <h1 className="doctor-name">{props.name}</h1>
+              <p className="doctor-specialty">{props.specialty}</p>
+            </div>
+          </div>
+          <a href="#" className="profile-link">
+            مشاهده پروفایل <span className="arrow-icon">&lt;</span>
+          </a>
+        </header>
 
-      <IonCardContent>
-        {/* بخش آمار و امتیاز */}
-        <IonGrid>
-          <IonRow className="ion-text-center">
-            
-            <IonCol size="4">
-              <IonIcon icon={star} color="warning" />
-              <IonText color="dark"><h4 style={{ margin: 0 }}>{props.rating}</h4></IonText>
-              <p style={{ fontSize: '0.8em', margin: 0 }}>({props.reviews} نظر)</p>
-            </IonCol>
-            
-            <IonCol size="4">
-              <IonIcon icon={thumbsUp} color="success" />
-              <IonText color="dark"><h4 style={{ margin: 0 }}>%{props.recommendationPercentage}</h4></IonText>
-              <p style={{ fontSize: '0.8em', margin: 0 }}>پیشنهاد کاربران</p>
-            </IonCol>
-            
-            <IonCol size="4">
-              <IonIcon icon={checkmarkCircle} color="primary" />
-              <IonText color="dark"><h4 style={{ margin: 0 }}>{props.successAppointments}</h4></IonText>
-              <p style={{ fontSize: '0.8em', margin: 0 }}>نوبت موفق</p>
-            </IonCol>
-            
-          </IonRow>
-        </IonGrid>
-        
-        {/* آدرس و دکمه */}
-        <IonItem lines="none" style={{ textAlign: 'right' }}>
-            <IonIcon icon={locationOutline} slot="end" color="medium"/>
-            <IonText color="medium">
-                <p style={{ margin: 0 }}>{props.address}</p>
-            </IonText>
-        </IonItem>
-        <IonButton expand="block" className="ion-margin-top">
-          نوبت بگیرید
-        </IonButton>
-      </IonCardContent>
-    </IonCard>
+        <section className="stats-section">
+          <div className="stat-item rating">
+            <span className="stat-value">{props.rating}</span>
+            <span className="stat-description">{props.reviews}</span>
+            <div className="stars">★★★★</div>
+          </div>
+          <div className="stat-item suggestion">
+            <span className="stat-value">۹۶٪</span>
+            <span className="stat-description">پیشنهاد کاربران</span>
+            <span className="stat-icon">👍</span>
+          </div>
+          <div className="stat-item appointment-count">
+            <span className="stat-value">۳۱۷۵۱</span>
+            <span className="stat-description">نوبت موفق در دکترتو</span>
+            <span className="stat-icon checkmark">✅</span>
+          </div>
+        </section>
+
+        <div className="confirmation-section">
+          <span className="confirmation-text">
+            ۱۱ پزشک ایشان را تأیید کرده‌اند.
+          </span>
+          <span className="confirmation-icon">✨</span>
+        </div>
+
+        <div className="features-tags">
+          <span className="tag tag-blue">پوشش دهی بیمه</span>
+          <span className="tag tag-green">کمترین معطلی</span>
+        </div>
+        <p className="specialization-detail">
+          متخصص و جراح کلیه، مجاری ادراری و پروستات
+        </p>
+
+        <div className="address-appointment-info">
+          <div className="address-line">
+            <span className="icon-map">📍</span>
+            <p>
+              مشهد، آزادشهر، بین چهارراه میلاد و استقلال ۴، پلاک ۴۴، طبقه اول
+            </p>
+          </div>
+          <a href="#" className="appointment-link-text">
+            نوبت‌دهی مطب
+          </a>
+        </div>
+
+        <footer className="card-footer">
+          <div className="footer-buttons">
+            <button className="button-more">+۱۰ مطب دیگر</button>
+            <button className="button-book">نوبت مطب بگیرید</button>
+          </div>
+          <div className="first-available">
+            اولین نوبت آزاد مطب: <span className="available-date">فردا</span>
+          </div>
+        </footer>
+      </div>
+    </div>
   );
 };
 

@@ -1,18 +1,17 @@
-/* تنظیمات عمومی و فونت */
-body {
+
+.doc_page {
   background-color: #f0f0f0;
-  font-family: "MyCustomFontName"; /* می‌توانید اینجا فونت سفارشی خود را اضافه کنید */
+  font-family: "MyCustomFontName"; 
   margin: 0;
   padding: 20px;
   display: flex;
   justify-content: center;
-  align-items: center; /* برای عمودی وسط چین شدن کارت */
-  min-height: 100vh; /* برای اینکه کارت در وسط صفحه دیده شود */
-  direction: rtl; /* برای پشتیبانی از زبان فارسی */
-  text-align: right; /* برای راست‌چین کردن متن پیش‌فرض */
+  align-items: center; 
+  min-height: 100vh; 
+  direction: rtl; 
+  text-align: right; 
 }
 
-/* کانتینر کارت - برای اعمال ابعاد ثابت در دسکتاپ */
 .card-container {
   font-family: "MyCustomFontName";
   width: 733px; /* عرض ثابت درخواستی در دسکتاپ */
