@@ -42,7 +42,7 @@ const DoctorProfile: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       {/* button */}
-      <IonContent className="ion-padding">
+      {/* <IonContent className="ion-padding">
         <IonButton id="open-modal" expand="block">
           Open
         </IonButton>
@@ -79,7 +79,7 @@ const DoctorProfile: React.FC = () => {
             </IonItem>
           </IonContent>
         </IonModal>
-      </IonContent>
+      </IonContent> */}
       {/* button */}
 
       <IonContent className="ion-padding content-light">
