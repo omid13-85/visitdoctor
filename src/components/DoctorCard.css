@@ -19,17 +19,9 @@
   margin-bottom: 80px;
 }
 .card-container {
-  font-family: "MyCustomFontName";
-  width: 733px;
-  height: 433px;
-  max-width: 100%;
-
-  max-height: 100vh;
-  box-sizing: border-box;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%;
+  max-width: 733px;
+  height: auto;
 }
 
 .doctor-card {

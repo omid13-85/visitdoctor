@@ -1,5 +1,6 @@
 .filter {
-  width: 350px;
+  width: 100%;
+  max-width: 350px;
   background-color: #fff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -120,4 +121,55 @@
     width: 100%;
     order: 2;
   }
+}
+
+.mobile-filter-button {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-filter-button {
+    display: block !important;
+  }
+
+  .mobile-filter-modal .filter {
+    font-family: "MyCustomFontName";
+    width: 100%;
+    direction: rtl;
+    background: #fff;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 10px;
+    word-spacing: 1px;
+  }
+
+  .mobile-filter-modal .gender {
+    margin-top: 10px;
+
+    margin-bottom: 10px;
+  }
+}
+
+@font-face {
+  font-family: "MyCustomFontName";
+  src: url("../assets/font/YekanBakhFaNum-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MyCustomFontName";
+  src: url("../assets/font/YekanBakhFaNum-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
