@@ -4,13 +4,20 @@
   margin: 0;
   padding: 20px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
   direction: rtl;
   text-align: right;
 }
-
+.doctors-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  margin-bottom: 80px;
+}
 .card-container {
   font-family: "MyCustomFontName";
   width: 733px;
@@ -285,6 +292,7 @@
     height: auto;
     padding: 0 15px;
     max-width: none;
+    margin-bottom: 100px;
   }
 
   .doctor-card {

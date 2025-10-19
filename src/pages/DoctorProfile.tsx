@@ -1,4 +1,3 @@
-import React, { useState,useRef} from "react";
 import DoctorCard from "../components/DoctorCard";
 import {
   IonPage,
@@ -8,31 +7,33 @@ import {
   IonTitle,
   IonButtons,
   IonButton,
-  IonModal,
-  IonInput,
   IonItem,
+  IonInput,
+  IonModal,
 } from "@ionic/react";
 
 import { doctorsData } from "../data";
 import "./filter.css";
+import { useRef, useState } from "react";
 import { OverlayEventDetail } from "@ionic/core";
 
-const modal = useRef<HTMLIonModalElement>(null);
-const input = useRef<HTMLIonInputElement>(null);
-
-const [message, setMessage] = useState("erorre 404");
-
-const confirm = () => {
-  modal.current?.dismiss(input.current?.value, "confirm");
-};
-
-function onWillDismis(event: CustomEvent<OverlayEventDetail>) {
-  if (event.detail.role === "confirm") {
-    setMessage(`Hello, ${event.detail.data}!`);
-  }
-}
 const DoctorProfile: React.FC = () => {
-  
+  const modal = useRef<HTMLIonModalElement>(null);
+  const input = useRef<HTMLIonInputElement>(null);
+
+  const [message, setMessage] = useState(
+    "This modal example uses triggers to automatically open a modal when the button is clicked."
+  );
+
+  function confirm() {
+    modal.current?.dismiss(input.current?.value, "confirm");
+  }
+
+  function onWillDismiss(event: CustomEvent<OverlayEventDetail>) {
+    if (event.detail.role === "confirm") {
+      setMessage(`Hello, ${event.detail.data}!`);
+    }
+  }
   return (
     <IonPage>
       <IonHeader>
@@ -40,7 +41,7 @@ const DoctorProfile: React.FC = () => {
           <IonTitle style={{ textAlign: "right" }}>لیست پزشکان</IonTitle>
         </IonToolbar>
       </IonHeader>
-
+      {/* button */}
       <IonContent className="ion-padding">
         <IonButton id="open-modal" expand="block">
           Open
@@ -49,12 +50,14 @@ const DoctorProfile: React.FC = () => {
         <IonModal
           ref={modal}
           trigger="open-modal"
-          onWillDismiss={(event) => onWillDismis(event)}
+          onWillDismiss={(event) => onWillDismiss(event)}
         >
           <IonHeader>
             <IonToolbar>
               <IonButtons slot="start">
-                <IonButton>Cancel</IonButton>
+                <IonButton onClick={() => modal.current?.dismiss()}>
+                  Cancel
+                </IonButton>
               </IonButtons>
               <IonTitle>Welcome</IonTitle>
               <IonButtons slot="end">
@@ -77,6 +80,7 @@ const DoctorProfile: React.FC = () => {
           </IonContent>
         </IonModal>
       </IonContent>
+      {/* button */}
 
       <IonContent className="ion-padding content-light">
         <div className="doc_page">
@@ -139,20 +143,21 @@ const DoctorProfile: React.FC = () => {
               </div>
             </div>
           </div>
-
-          {doctorsData.map((doctor) => (
-            <DoctorCard
-              key={doctor.id}
-              id={doctor.id}
-              name={doctor.name}
-              specialty={doctor.specialty}
-              rating={doctor.rating}
-              reviews={doctor.reviews}
-              recommendationPercentage={doctor.recommendationPercentage}
-              successAppointments={doctor.successAppointments}
-              address={doctor.address}
-            />
-          ))}
+          <div className="doctors-wrapper">
+            {doctorsData.map((doctor) => (
+              <DoctorCard
+                key={doctor.id}
+                id={doctor.id}
+                name={doctor.name}
+                specialty={doctor.specialty}
+                rating={doctor.rating}
+                reviews={doctor.reviews}
+                recommendationPercentage={doctor.recommendationPercentage}
+                successAppointments={doctor.successAppointments}
+                address={doctor.address}
+              />
+            ))}
+          </div>
         </div>
       </IonContent>
     </IonPage>
