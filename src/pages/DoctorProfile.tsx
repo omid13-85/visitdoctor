@@ -9,8 +9,8 @@ import {
   IonButton,
   IonModal,
 } from "@ionic/react";
-import { doctorsData } from "../data";
-import "./filter.css"
+import doctorsData from "../json/data.json";
+import "./filter.css";
 import { useRef, useState } from "react";
 
 const DoctorProfile: React.FC = () => {
@@ -40,7 +40,16 @@ const DoctorProfile: React.FC = () => {
             <header className="filter_header">
               <h2>فیلترها</h2>
             </header>
-
+            <div className="takhasos">
+              <label htmlFor="">تخصص و فوق تخصص</label>
+              <div className="dropdown-wrapper">
+                <select>
+                  <option selected>قلب</option>
+                  <option selected>پوست</option>
+                </select>
+              </div>
+            </div>
+            <br />
             <div className="filter_center">
               <div className="shahre">
                 <label htmlFor="">شهر</label>
@@ -64,14 +73,10 @@ const DoctorProfile: React.FC = () => {
                 </div>
               </div>
             </div>
-
+            <br />
             <div className="gender">
               <label className="gender_dr">جنسیت پزشک</label>
               <div className="radio-group">
-                <label>
-                  <input type="radio" name="doctor-gender" value="all" />
-                  خانم و آقا
-                </label>
                 <label>
                   <input type="radio" name="doctor-gender" value="female" />
                   خانم
@@ -90,6 +95,7 @@ const DoctorProfile: React.FC = () => {
               <DoctorCard
                 key={doctor.id}
                 id={doctor.id}
+                image={doctor.image}
                 name={doctor.name}
                 specialty={doctor.specialty}
                 rating={doctor.rating}
@@ -115,6 +121,16 @@ const DoctorProfile: React.FC = () => {
           </IonHeader>
           <IonContent className="ion-padding">
             <div className="filter">
+              <div className="takhasos">
+                <label htmlFor="">تخصص و فوق تخصص</label>
+                <div className="dropdown-wrapper">
+                  <select>
+                    <option selected>قلب</option>
+                    <option selected>پوست</option>
+                  </select>
+                </div>
+              </div>
+              <br />
               <div className="filter_center">
                 <div className="shahre">
                   <label htmlFor="">شهر</label>
@@ -138,14 +154,10 @@ const DoctorProfile: React.FC = () => {
                   </div>
                 </div>
               </div>
-
+              <br />
               <div className="gender">
                 <label className="gender_dr">جنسیت پزشک</label>
                 <div className="radio-group">
-                  <label>
-                    <input type="radio" name="doctor-gender" value="all" />
-                    خانم و آقا
-                  </label>
                   <label>
                     <input type="radio" name="doctor-gender" value="female" />
                     خانم

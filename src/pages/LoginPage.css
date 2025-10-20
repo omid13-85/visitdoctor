@@ -111,15 +111,21 @@ p {
 }
 
 .continue-btn {
-
   font-family: "MyCustomFontName";
   font-size: 14px;
-  
-  
 }
 
 .continue-btn.active {
   background: #007bff;
   color: #fff;
   cursor: pointer;
+}
+
+.toast-message {
+  direction: rtl;
+  text-align: right;
+}
+
+.IonTitle {
+  direction: rtl;
 }

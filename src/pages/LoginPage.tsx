@@ -35,7 +35,7 @@ const LoginPage: React.FC = () => {
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>login page</IonTitle>
+          <IonTitle className="IonTitle">صفحه ورود</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent>
@@ -45,7 +45,7 @@ const LoginPage: React.FC = () => {
             <p>برای ادامه لطفاً شماره موبایل خود را وارد کنید.</p>
 
             <div className="input-group">
-              <span className="country-code">+98</span>
+              <span className="country-code">98+</span>
               <input
                 type="text"
                 placeholder="مثال 912 xxx xx xx"
@@ -61,7 +61,7 @@ const LoginPage: React.FC = () => {
 
             <p className="terms">
               استفاده از خدمات ویزیت دکتر به معنی پذیرش
-              <a href="#">قوانین و مقررات</a>
+              <a href="#"> قوانین و مقررات </a>
               این وب‌سایت است.
             </p>
 
@@ -77,6 +77,7 @@ const LoginPage: React.FC = () => {
           message="شماره موبایل باید شامل ۱۰ رقم باشد."
           duration={2000}
           color="danger"
+          cssClass="toast-message"
         />
 
         <IonToast
@@ -85,6 +86,7 @@ const LoginPage: React.FC = () => {
           message="وارد شدید!"
           duration={1500}
           color="success"
+          cssClass="toast-message"
         />
       </IonContent>
     </IonPage>

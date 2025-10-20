@@ -16,12 +16,12 @@ const VerifyPage: React.FC = () => {
   return (
     <IonPage>
       <IonHeader>
-        <IonTitle>VerifyPage</IonTitle>
+        <IonTitle className="IonTitle">صفحه احراز هویت</IonTitle>
       </IonHeader>
       <IonContent>
         <div className="modal">
           <div className="modal-content">
-            <h2>ورود یا ثبت‌نام</h2>
+            <h2>کد ورود</h2>
             <p>برای ادامه لطفاً کد ارسال شده به شماره مبایل خود را وارد کنید</p>
 
             <div className="input-group">
@@ -31,7 +31,7 @@ const VerifyPage: React.FC = () => {
 
             <p className="terms">
               استفاده از خدمات ویزیت دکتر به معنی پذیرش
-              <a href="#">قوانین و مقررات</a>
+              <a href="#"> قوانین و مقررات </a>
               این وب‌سایت است.
             </p>
             <IonButton className="continue-btn" expand="block" onClick={onKey}>

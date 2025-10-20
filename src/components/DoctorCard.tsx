@@ -1,5 +1,3 @@
-// src/components/DoctorCard.tsx
-
 import React from "react";
 import {
   IonCard,
@@ -12,17 +10,21 @@ import {
   IonButton,
   IonItem,
   IonPage,
+  IonChip,
 } from "@ionic/react";
 import {
   star,
   thumbsUp,
   checkmarkCircle,
   locationOutline,
+  logoIonic,
 } from "ionicons/icons";
-import { doctorsData } from "../data";
+
+import "./DoctorCard.css";
 
 interface DoctorProps {
   id: number;
+  image: string;
   name: string;
   specialty: string;
   rating: number;
@@ -31,25 +33,24 @@ interface DoctorProps {
   successAppointments: number;
   address: string;
 }
-import "./DoctorCard.css";
+
 const DoctorCard: React.FC<DoctorProps> = (props) => {
   return (
     <div className="card-container" key={props.id}>
       <div className="doctor-card">
         <header className="card-header">
           <div className="doctor-info-main">
-            <img
-              src="../../public/img/KL9HPwH6uY88zhqkV0GAiJa4GWN9Bogm8ovMV7kr.webp"
-              alt="آواتار دکتر مهدی قانعی"
-              className="doctor-avatar"
-            />
+            <img src={props.image} className="doctor-avatar" />
             <div className="doctor-details">
               <h1 className="doctor-name">{props.name}</h1>
               <p className="doctor-specialty">{props.specialty}</p>
             </div>
           </div>
           <a href="#" className="profile-link">
-            مشاهده پروفایل <span className="arrow-icon">&lt;</span>
+            <IonChip class="IonChip" color="secondary">
+              مشاهده پروفایل
+              <IonIcon icon={logoIonic} color="primary"></IonIcon>
+            </IonChip>
           </a>
         </header>
 

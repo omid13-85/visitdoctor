@@ -121,3 +121,7 @@ p {
   color: #fff;
   cursor: pointer;
 }
+
+.IonTitle {
+  direction: rtl;
+}

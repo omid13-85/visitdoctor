@@ -1,13 +1,13 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-
   background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999;
   backdrop-filter: blur(4px);
+  direction: rtl;
 }
 
 .modal {
@@ -20,6 +20,10 @@
   animation: fadeInUp 0.35s ease;
   font-family: "MyCustomFontName", sans-serif;
   margin: 10px auto;
+}
+.toast-message {
+  direction: rtl;
+  text-align: right;
 }
 
 /* mobile responsive */
@@ -111,15 +115,16 @@ p {
 }
 
 .continue-btn {
-
   font-family: "MyCustomFontName";
   font-size: 14px;
-  
-  
 }
 
 .continue-btn.active {
   background: #007bff;
   color: #fff;
   cursor: pointer;
+}
+
+.IonTitle {
+  direction: rtl;
 }
