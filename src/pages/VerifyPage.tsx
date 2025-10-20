@@ -1,0 +1,47 @@
+import {
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  useIonRouter,
+} from "@ionic/react";
+import React from "react";
+import "./VerifyPage.css";
+const VerifyPage: React.FC = () => {
+  const router = useIonRouter();
+  const onKey = () => {
+    router.push("/doctorprofile");
+  };
+  return (
+    <IonPage>
+      <IonHeader>
+        <IonTitle>VerifyPage</IonTitle>
+      </IonHeader>
+      <IonContent>
+        <div className="modal">
+          <div className="modal-content">
+            <h2>ورود یا ثبت‌نام</h2>
+            <p>برای ادامه لطفاً کد ارسال شده به شماره مبایل خود را وارد کنید</p>
+
+            <div className="input-group">
+              <span className="country-code">کد تایید</span>
+              <input type="text" placeholder="xxxx" />
+            </div>
+
+            <p className="terms">
+              استفاده از خدمات ویزیت دکتر به معنی پذیرش
+              <a href="#">قوانین و مقررات</a>
+              این وب‌سایت است.
+            </p>
+            <IonButton className="continue-btn" expand="block" onClick={onKey}>
+              اتمام
+            </IonButton>
+          </div>
+        </div>
+      </IonContent>
+    </IonPage>
+  );
+};
+
+export default VerifyPage;

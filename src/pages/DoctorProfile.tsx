@@ -10,9 +10,8 @@ import {
   IonModal,
 } from "@ionic/react";
 import { doctorsData } from "../data";
-import "./filter.css";
+import "./filter.css"
 import { useRef, useState } from "react";
-import { OverlayEventDetail } from "@ionic/core";
 
 const DoctorProfile: React.FC = () => {
   const modal = useRef<HTMLIonModalElement>(null);
