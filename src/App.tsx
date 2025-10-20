@@ -28,6 +28,8 @@ import "@ionic/react/css/display.css";
 import "./theme/variables.css";
 import LoginPage from "./pages/LoginPage";
 import VerifyPage from "./pages/VerifyPage";
+import LoginDoctors from "./pages/LoginDoctors";
+import HomePage from "./pages/HomePage";
 
 setupIonicReact();
 
@@ -35,13 +37,14 @@ const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
       <IonRouterOutlet>
+        <Route exact path="/home" component={HomePage} />
         <Route exact path="/doctorprofile" component={DoctorProfile} />
         <Route exact path="/login" component={LoginPage} />
+        <Route exact path="/logindoctors" component={LoginDoctors} />
         <Route exact path="/verify" component={VerifyPage} />
 
         
-
-        <Route path="/" exact={true} >
+        <Route path="/" exact={true}>
           <Redirect to="/login" />
         </Route>
       </IonRouterOutlet>
