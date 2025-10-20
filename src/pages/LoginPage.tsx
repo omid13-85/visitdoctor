@@ -14,13 +14,20 @@ import "./LoginPage.css";
 const LoginPage: React.FC = () => {
   const router = useIonRouter();
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [showToast, setShowToast] = useState(false);
+  const [showErrorToast, setShowErrorToast] = useState(false);
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   const onKey = () => {
-    if (phoneNumber.trim() === "") {
-      setShowToast(true); 
+    const trimmed = phoneNumber.trim();
+    const isNumeric = /^\d+$/.test(trimmed);
+
+    if (trimmed === "" || trimmed.length !== 10 || !isNumeric) {
+      setShowErrorToast(true);
     } else {
-      router.push("/verify"); 
+      setShowSuccessToast(true);
+      setTimeout(() => {
+        router.push("/verify");
+      }, 1500);
     }
   };
 
@@ -43,7 +50,12 @@ const LoginPage: React.FC = () => {
                 type="text"
                 placeholder="مثال 912 xxx xx xx"
                 value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (/^\d{0,10}$/.test(value)) {
+                    setPhoneNumber(value);
+                  }
+                }}
               />
             </div>
 
@@ -60,11 +72,19 @@ const LoginPage: React.FC = () => {
         </div>
 
         <IonToast
-          isOpen={showToast}
-          onDidDismiss={() => setShowToast(false)}
-          message="لطفاً شماره موبایل خود را وارد کنید"
+          isOpen={showErrorToast}
+          onDidDismiss={() => setShowErrorToast(false)}
+          message="شماره موبایل باید شامل ۱۰ رقم باشد."
           duration={2000}
           color="danger"
+        />
+
+        <IonToast
+          isOpen={showSuccessToast}
+          onDidDismiss={() => setShowSuccessToast(false)}
+          message="وارد شدید!"
+          duration={1500}
+          color="success"
         />
       </IonContent>
     </IonPage>
