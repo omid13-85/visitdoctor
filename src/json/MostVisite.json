@@ -1,0 +1,64 @@
+{
+  "specialties": [
+    {
+      "id": 1,
+      "title": "دکتر اورولوژی",
+      "count": "+۵۰۰ پزشک",
+      "image": "../assets/image/most_visite/endocrinologist.png"
+    },
+    {
+      "id": 2,
+      "title": "دکتر روانپزشک",
+      "count": "+۹۰۰ پزشک",
+      "icon": "/assets/icons/psychiatrist.svg"
+    },
+    {
+      "id": 3,
+      "title": "دکتر روانشناس",
+      "count": "+۳۰۰۰ پزشک",
+      "icon": "/assets/icons/psychologist.svg"
+    },
+    {
+      "id": 4,
+      "title": "دکتر مغز و اعصاب",
+      "count": "+۵۰۰ پزشک",
+      "icon": "/assets/icons/neurology.svg"
+    },
+    {
+      "id": 5,
+      "title": "دکتر پوست، مو و زیبایی",
+      "count": "+۵۰۰ پزشک",
+      "icon": "/assets/icons/skin.svg"
+    },
+    {
+      "id": 6,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۲۳۰۰ پزشک",
+      "icon": "/assets/icons/gynecology.svg"
+    },
+    {
+      "id": 7,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۲۳۰۰ پزشک",
+      "icon": "/assets/icons/gynecology.svg"
+    },
+    {
+      "id": 8,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۲۳۰۰ پزشک",
+      "icon": "/assets/icons/gynecology.svg"
+    },
+    {
+      "id": 9,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۲۳۰۰ پزشک",
+      "icon": "/assets/icons/gynecology.svg"
+    },
+    {
+      "id": 10,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۲۳۰۰ پزشک",
+      "icon": "/assets/icons/gynecology.svg"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "specialties": [
+    {
+      "id": 1,
+      "title": "دکتر اورولوژی",
+      "count": "+۵۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/urologist.png"
+    },
+    {
+      "id": 2,
+      "title": "دکتر روانپزشک",
+      "count": "+۹۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/psychiatrist.png"
+    },
+    {
+      "id": 3,
+      "title": "دکتر زنان و زایمان",
+      "count": "+۳۰۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/women.png"
+    },
+    {
+      "id": 4,
+      "title": "دکتر مغز و اعصاب",
+      "count": "+۵۰۰ پزشک",
+      "icon": "/assets/icons/neurology.svg"
+    }
+  ]
+}
