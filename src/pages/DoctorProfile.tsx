@@ -8,7 +8,9 @@ import {
   IonButtons,
   IonButton,
   IonModal,
+  IonIcon,
 } from "@ionic/react";
+import { chevronBackOutline, chevronForwardOutline } from "ionicons/icons";
 import doctorsData from "../json/data.json";
 import "./filter.css";
 import { useRef, useState } from "react";
@@ -18,6 +20,25 @@ const DoctorProfile: React.FC = () => {
 
   const openFilter = () => {
     modal.current?.present();
+  };
+
+  // --- Pagination setup ---
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10; // چند پزشک در هر صفحه
+  const totalPages = Math.ceil(doctorsData.length / itemsPerPage);
+
+  // داده‌های مربوط به صفحه فعلی
+  const currentDoctors = doctorsData.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // تغییر صفحه
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" }); // اسکرول به بالا
+    }
   };
 
   return (
@@ -91,7 +112,7 @@ const DoctorProfile: React.FC = () => {
 
           {/* لیست پزشکان */}
           <div className="doctors-wrapper">
-            {doctorsData.map((doctor) => (
+            {currentDoctors.map((doctor) => (
               <DoctorCard
                 key={doctor.id}
                 id={doctor.id}
@@ -105,9 +126,40 @@ const DoctorProfile: React.FC = () => {
                 address={doctor.address}
               />
             ))}
+
+            {/* 🔹 Pagination */}
+            <div className="Pagination">
+              <IonButton
+                fill="clear"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+              >
+                <IonIcon icon={chevronBackOutline} />
+              </IonButton>
+
+              {[...Array(totalPages)].map((_, i) => (
+                <IonButton
+                  key={i + 1}
+                  fill={currentPage === i + 1 ? "solid" : "outline"}
+                  color={currentPage === i + 1 ? "primary" : "medium"}
+                  onClick={() => handlePageChange(i + 1)}
+                >
+                  {i + 1}
+                </IonButton>
+              ))}
+
+              <IonButton
+                fill="clear"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+              >
+                <IonIcon icon={chevronForwardOutline} />
+              </IonButton>
+            </div>
           </div>
         </div>
-        {/* Modal فیلتر مخصوص موبایل */}
+
+        {/*  فیلتر موبایل */}
         <IonModal ref={modal} className="mobile-filter-modal">
           <IonHeader>
             <IonToolbar>
