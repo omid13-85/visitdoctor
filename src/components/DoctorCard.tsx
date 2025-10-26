@@ -20,7 +20,7 @@ import {
   logoIonic,
 } from "ionicons/icons";
 
-import "./DoctorCard.css";
+import "./css/DoctorCard.css";
 
 interface DoctorProps {
   id: number;

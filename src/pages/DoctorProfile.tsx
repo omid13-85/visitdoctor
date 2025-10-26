@@ -12,7 +12,8 @@ import {
 } from "@ionic/react";
 import { chevronBackOutline, chevronForwardOutline } from "ionicons/icons";
 import doctorsData from "../json/data.json";
-import "./filter.css";
+
+import "../css/filter.css";
 import { useRef, useState } from "react";
 
 const DoctorProfile: React.FC = () => {

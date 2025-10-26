@@ -9,7 +9,7 @@ import {
   IonToolbar,
   useIonRouter,
 } from "@ionic/react";
-import "./LoginDoctors.css";
+import "../css/LoginDoctors.css";
 
 const LoginDoctors: React.FC = () => {
   const router = useIonRouter();

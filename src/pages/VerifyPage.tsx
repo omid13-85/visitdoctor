@@ -7,11 +7,11 @@ import {
   useIonRouter,
 } from "@ionic/react";
 import React from "react";
-import "./VerifyPage.css";
+import "../css/VerifyPage.css";
 const VerifyPage: React.FC = () => {
   const router = useIonRouter();
   const onKey = () => {
-    router.push("/doctorprofile");
+    router.push("/Information");
   };
   return (
     <IonPage>

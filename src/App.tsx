@@ -30,7 +30,7 @@ import LoginPage from "./pages/LoginPage";
 import VerifyPage from "./pages/VerifyPage";
 import LoginDoctors from "./pages/LoginDoctors";
 import HomePage from "./pages/HomePage";
-
+import Patient_Iformation from "./pages/Patient_Information";
 setupIonicReact();
 
 const App: React.FC = () => (
@@ -40,6 +40,7 @@ const App: React.FC = () => (
         <Route exact path="/home" component={HomePage} />
         <Route exact path="/doctorprofile" component={DoctorProfile} />
         <Route exact path="/login" component={LoginPage} />
+        <Route exact path="/Information" component={Patient_Iformation} />
         <Route exact path="/logindoctors" component={LoginDoctors} />
         <Route exact path="/verify" component={VerifyPage} />
 

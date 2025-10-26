@@ -9,7 +9,7 @@ import {
   IonToast,
 } from "@ionic/react";
 import React, { useState } from "react";
-import "./LoginPage.css";
+import "../css/LoginPage.css";
 
 const LoginPage: React.FC = () => {
   const router = useIonRouter();
@@ -20,7 +20,7 @@ const LoginPage: React.FC = () => {
   const onKey = () => {
     const trimmed = phoneNumber.trim();
     const isNumeric = /^\d+$/.test(trimmed);
-
+    
     if (trimmed === "" || trimmed.length !== 10 || !isNumeric) {
       setShowErrorToast(true);
     } else {

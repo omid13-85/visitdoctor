@@ -22,7 +22,31 @@
       "id": 4,
       "title": "دکتر مغز و اعصاب",
       "count": "+۵۰۰ پزشک",
-      "icon": "/assets/icons/neurology.svg"
+      "image": "./src/assets/image/most_visite/neurologist.png"
+    },
+    {
+      "id": 5,
+      "title": "دکتر روانشناس",
+      "count": "+۵۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/psychology.png"
+    },
+    {
+      "id": 6,
+      "title": "دکتر غدد",
+      "count": "+۵۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/endocrinologist.png"
+    },
+    {
+      "id": 7,
+      "title": "دکتر کودکان",
+      "count": "+۵۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/kids.png"
+    },
+    {
+      "id": 8,
+      "title": "دکتر داخلی",
+      "count": "+۵۰۰ پزشک",
+      "image": "./src/assets/image/most_visite/general.png"
     }
   ]
 }
