@@ -74,6 +74,7 @@ p {
   border-radius: 8px;
   overflow: hidden;
   background: #fff;
+  direction: ltr;
 }
 
 .country-code {

@@ -20,7 +20,7 @@ const LoginPage: React.FC = () => {
   const onKey = () => {
     const trimmed = phoneNumber.trim();
     const isNumeric = /^\d+$/.test(trimmed);
-    
+
     if (trimmed === "" || trimmed.length !== 10 || !isNumeric) {
       setShowErrorToast(true);
     } else {
@@ -48,7 +48,7 @@ const LoginPage: React.FC = () => {
               <span className="country-code">98+</span>
               <input
                 type="text"
-                placeholder="مثال 912 xxx xx xx"
+                placeholder="شماره همراه خود را وارد کنید "
                 value={phoneNumber}
                 onChange={(e) => {
                   const value = e.target.value;
