@@ -62,7 +62,7 @@ const Patient_Information: React.FC = () => {
           <div className="center_information">
             {/* نام */}
             <div className="firstname">
-              <label>نام *</label>
+              <label>نام</label>
               <input
                 type="text"
                 placeholder="نام خود را وارد کنید"
@@ -80,7 +80,7 @@ const Patient_Information: React.FC = () => {
 
             {/* نام خانوادگی */}
             <div className="lastname">
-              <label>نام خانوادگی *</label>
+              <label>نام خانوادگی</label>
               <input
                 type="text"
                 placeholder="نام خانوادگی خود را وارد کنید"
@@ -98,7 +98,7 @@ const Patient_Information: React.FC = () => {
 
             {/* کد ملی */}
             <div className="melicode">
-              <label>کد ملی *</label>
+              <label>کد ملی</label>
               <input
                 type="text"
                 placeholder="کد ملی خود را وارد کنید"
@@ -115,7 +115,7 @@ const Patient_Information: React.FC = () => {
 
             {/* سال تولد */}
             <div className="birth">
-              <label>سال تولد *</label>
+              <label>سال تولد</label>
               <input
                 type="text"
                 placeholder="سال تولد خود را وارد کنید"
