@@ -94,9 +94,7 @@ const DoctorCard: React.FC<DoctorProps> = (props) => {
               مشهد، آزادشهر، بین چهارراه میلاد و استقلال ۴، پلاک ۴۴، طبقه اول
             </p>
           </div>
-          <a href="#" className="appointment-link-text">
-            نوبت‌دهی مطب
-          </a>
+          
         </div>
 
         <footer className="card-footer">

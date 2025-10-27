@@ -11,6 +11,7 @@ export default class ApiController {
   public URL_LOGOUT = "/account/logout";
   public URL_PROFILE = "/profile/get";
   public URL_PROFILE_UPDATE = "/profile/update";
+  public URL_DOCTORS_LIST = "/doctors/list";
 
   private constructor() {}
 
@@ -24,7 +25,10 @@ export default class ApiController {
   public simpleRequest(
     url: string,
     data: any,
-    callbackFunction: (response: AxiosResponse | null, error: AxiosError | null) => void
+    callbackFunction: (
+      response: AxiosResponse | null,
+      error: AxiosError | null
+    ) => void
   ): void {
     const api = axios.create({
       baseURL: this.API_BASE_URL,
@@ -46,7 +50,10 @@ export default class ApiController {
     url: string,
     data: any,
     token: string,
-    callbackFunction: (response: AxiosResponse | null, error: AxiosError | null) => void
+    callbackFunction: (
+      response: AxiosResponse | null,
+      error: AxiosError | null
+    ) => void
   ): void {
     const api = axios.create({
       baseURL: this.API_BASE_URL,
@@ -72,7 +79,10 @@ export default class ApiController {
     url: string,
     file: File,
     apiToken: string,
-    callbackFunction: (response: AxiosResponse | null, error: AxiosError | null) => void,
+    callbackFunction: (
+      response: AxiosResponse | null,
+      error: AxiosError | null
+    ) => void,
     percentCallback: (percent: number) => void
   ): void {
     const api = axios.create({

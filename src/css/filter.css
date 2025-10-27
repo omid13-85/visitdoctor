@@ -113,17 +113,66 @@
   .doc_page {
     flex-direction: column;
     padding: 10px;
+    gap: 15px;
   }
 
   .filter {
     width: 100%;
+    max-width: 100%;
     order: 1;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    position: static;
+  }
+
+  .filter_header h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .filter_center {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .shahre,
+  .mahale {
+    width: 100%;
   }
 
   .doctors-wrapper {
     width: 100%;
     order: 2;
+    gap: 15px;
+  }
+
+  .takhasos,
+  .shahre,
+  .mahale {
+    margin-bottom: 15px;
+  }
+
+  .takhasos label,
+  .shahre label,
+  .mahale label,
+  .gender label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .dropdown-wrapper {
+    font-size: 14px;
+  }
+
+  .gender_dr {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .radio-group {
+    gap: 20px;
   }
 }
 
@@ -142,6 +191,8 @@
 
   .mobile-filter-button {
     display: block !important;
+    padding: 8px 12px;
+    font-size: 14px;
   }
 
   .mobile-filter-modal .filter {
@@ -151,13 +202,23 @@
     background: #fff;
     box-shadow: none;
     border-radius: 0;
-    padding: 10px;
-    word-spacing: 1px;
+    padding: 15px;
   }
 
   .mobile-filter-modal .gender {
-    margin-top: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
 
-    margin-bottom: 10px;
+  .mobile-filter-modal .filter_header {
+    margin-bottom: 20px;
+  }
+
+  .mobile-filter-modal .dropdown-wrapper {
+    margin-bottom: 0;
+  }
+
+  .content-light {
+    padding: 10px;
   }
 }

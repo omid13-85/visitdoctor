@@ -12,9 +12,10 @@ import {
 } from "@ionic/react";
 import { chevronBackOutline, chevronForwardOutline } from "ionicons/icons";
 import doctorsData from "../json/data.json";
+import ApiController from "../ApiController";
+import { useRef, useState, useEffect } from "react";
 
 import "../css/filter.css";
-import { useRef, useState } from "react";
 
 const DoctorProfile: React.FC = () => {
   const modal = useRef<HTMLIonModalElement>(null);
@@ -23,21 +24,62 @@ const DoctorProfile: React.FC = () => {
     modal.current?.present();
   };
 
-  // --- Pagination setup ---
+  // --- State management ---
+  const [doctors, setDoctors] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10; // چند پزشک در هر صفحه
-  const totalPages = Math.ceil(doctorsData.length / itemsPerPage);
+  const itemsPerPage = 10;
+
+  // --- API call ---
+  useEffect(() => {
+    fetchDoctors();
+  }, []);
+
+  const fetchDoctors = () => {
+    setLoading(true);
+    const api = ApiController.instance;
+
+    const postData = { page: currentPage, itemsPerPage };
+
+    api.simpleRequest(
+      api.URL_DOCTORS_LIST,
+      postData,
+      (response: any, error: any) => {
+        setLoading(false);
+        if (error == null) {
+          if (response) {
+            console.log(response);
+            setDoctors(response.data?.doctors || response.data || []);
+          }
+        } else {
+          // در صورت خطا، از داده‌های local استفاده کن
+          setDoctors(doctorsData);
+        }
+      }
+    );
+  };
+
+  const totalPages = Math.ceil(
+    (doctors.length || doctorsData.length) / itemsPerPage
+  );
 
   // داده‌های مربوط به صفحه فعلی
-  const currentDoctors = doctorsData.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const currentDoctors =
+    doctors.length > 0
+      ? doctors.slice(
+          (currentPage - 1) * itemsPerPage,
+          currentPage * itemsPerPage
+        )
+      : doctorsData.slice(
+          (currentPage - 1) * itemsPerPage,
+          currentPage * itemsPerPage
+        );
 
   // تغییر صفحه
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
+      fetchDoctors(); // دریافت داده‌های جدید از API
       window.scrollTo({ top: 0, behavior: "smooth" }); // اسکرول به بالا
     }
   };
@@ -113,20 +155,26 @@ const DoctorProfile: React.FC = () => {
 
           {/* لیست پزشکان */}
           <div className="doctors-wrapper">
-            {currentDoctors.map((doctor) => (
-              <DoctorCard
-                key={doctor.id}
-                id={doctor.id}
-                image={doctor.image}
-                name={doctor.name}
-                specialty={doctor.specialty}
-                rating={doctor.rating}
-                reviews={doctor.reviews}
-                recommendationPercentage={doctor.recommendationPercentage}
-                successAppointments={doctor.successAppointments}
-                address={doctor.address}
-              />
-            ))}
+            {loading ? (
+              <div style={{ textAlign: "center", padding: "20px" }}>
+                در حال بارگذاری...
+              </div>
+            ) : (
+              currentDoctors.map((doctor) => (
+                <DoctorCard
+                  key={doctor.id}
+                  id={doctor.id}
+                  image={doctor.image}
+                  name={doctor.name}
+                  specialty={doctor.specialty}
+                  rating={doctor.rating}
+                  reviews={doctor.reviews}
+                  recommendationPercentage={doctor.recommendationPercentage}
+                  successAppointments={doctor.successAppointments}
+                  address={doctor.address}
+                />
+              ))
+            )}
 
             {/* 🔹 Pagination */}
             <div className="Pagination">

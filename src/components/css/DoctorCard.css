@@ -277,13 +277,23 @@
   color: #333;
 }
 
-@media (max-width: 733px) {
+@media (max-width: 768px) {
+  .doc_page {
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .doctors-wrapper {
+    gap: 15px;
+    margin-bottom: 60px;
+  }
+
   .card-container {
     width: 100%;
     height: auto;
-    padding: 0 15px;
+    padding: 0;
     max-width: none;
-    margin-bottom: 100px;
+    margin-bottom: 20px;
   }
 
   .doctor-card {
@@ -291,72 +301,133 @@
     height: auto;
     overflow-y: visible;
     padding: 15px;
+    border-radius: 12px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .doctor-info-main {
+    width: 100%;
+  }
+
+  .doctor-avatar {
+    width: 55px;
+    height: 55px;
+  }
+
+  .doctor-name {
+    font-size: 16px;
+  }
+
+  .doctor-specialty {
+    font-size: 13px;
+  }
+
+  .profile-link {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 
   .stats-section {
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 15px 0;
-    border-bottom: 1px solid #eee;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    margin: 15px 0;
+  }
+
+  .stat-item {
+    flex-basis: calc(33.33% - 10px);
+    min-width: 100px;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  .stat-description {
+    font-size: 12px;
+  }
+
+  .confirmation-section {
+    padding: 10px 12px;
+    font-size: 13px;
     margin-bottom: 15px;
   }
-  .stat-item {
-    flex-basis: 48%;
-    align-items: flex-end;
-    text-align: right;
+
+  .confirmation-text {
+    font-size: 13px;
   }
-  .stat-item:nth-child(even) {
-    margin-left: auto;
+
+  .features-tags {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .specialization-detail {
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .address-appointment-info {
+    margin-bottom: 15px;
+  }
+
+  .address-line {
+    font-size: 13px;
+    gap: 8px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .appointment-link-text {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 0;
   }
 
   .card-footer {
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    gap: 15px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    padding-top: 15px;
   }
 
   .footer-buttons {
     width: 100%;
     flex-direction: column;
+    gap: 10px;
   }
 
+  .button-book,
   .button-more {
-    flex-grow: 1;
-  }
-  .button-book {
-    flex-grow: 1;
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 10px;
   }
 
   .first-available {
-    margin-right: 0;
+    margin: 0;
     width: 100%;
-    text-align: right;
-  }
-
-  .card-header {
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 10px;
-  }
-  .profile-link {
-    order: -1;
-    margin-bottom: 0;
-  }
-  .doctor-info-main {
-    flex-grow: 1;
-    justify-content: flex-end;
-  }
-  .doctor-details {
-    text-align: right;
-  }
-  .IonChip {
-    font-size: 10px;
-  }
-  .doctor-name {
-    font-size: 10px;
-  }
-  .doctor-specialty {
-    font-size: 10px;
+    text-align: center;
+    font-size: 12px;
   }
 }
 
@@ -424,20 +495,26 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 733px) {
-  .pagination-container {
-    gap: 6px;
-    margin-bottom: 80px;
-  }
+@media (max-width: 768px) {
   .Pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    direction: rtl;
+    margin: 20px auto;
+    padding: 0 10px;
   }
+
+  .pagination-container {
+    gap: 5px;
+    margin-bottom: 100px;
+    margin-top: 20px;
+  }
+
   .pagination-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 40px;
+  }
+
+  .pagination-nav {
+    font-size: 16px;
     padding: 6px 10px;
-    font-size: 12px;
   }
 }
